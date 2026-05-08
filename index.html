@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuario</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --border: #334155;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --accent: #3b82f6;
+            --accent2: #06b6d4;
+            --error: #ef4444;
+            --ok: #22c55e;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: clamp(22px, 4vw, 28px);
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+       .form-container {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 35px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 40px rgba(59, 130, 246, 0.15);
+        }
+
+       .avatar {
+            display: block;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 25px auto;
+            border: 3px solid var(--accent);
+        }
+
+       .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        input[type="color"] {
+            height: 48px;
+            padding: 4px;
+            cursor: pointer;
+        }
+
+        input[type="date"] {
+            color-scheme: dark;
+        }
+
+       .error-msg {
+            color: var(--error);
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        input:invalid:not(:placeholder-shown) {
+            border-color: var(--error);
+        }
+
+        input:valid:not(:placeholder-shown) {
+            border-color: var(--ok);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+
+       .success-msg {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--ok);
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        footer {
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 15px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        @media (max-width: 480px) {
+           .form-container { padding: 25px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Registro de Usuario</h1>
+    </header>
+
+    <main>
+        <form class="form-container" id="registroForm" novalidate>
+            <img src="https://i.pravatar.cc/150?img=3" alt="Imagen de perfil" class="avatar">
+
+            <div class="form-group">
+                <label for="nombre">Nombre completo</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Juan Pérez" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" name="password" placeholder="Mínimo 8 caracteres" minlength="8" required>
+                <span class="error-msg" id="passError">La contraseña debe tener mínimo 8 caracteres</span>
+            </div>
+
+            <div class="form-group">
+                <label for="fecha">Fecha de nacimiento</label>
+                <input type="date" id="fecha" name="fecha" required max="">
+            </div>
+
+            <div class="form-group">
+                <label for="color">Color favorito</label>
+                <input type="color" id="color" name="color" value="#3b82f6">
+            </div>
+
+            <div class="form-group">
+                <label for="pais">País</label>
+                <input list="paises" id="pais" name="pais" placeholder="Escribe o selecciona tu país" required>
+                <datalist id="paises">
+                    <option value="México">
+                    <option value="Argentina">
+                    <option value="Colombia">
+                    <option value="España">
+                    <option value="Estados Unidos">
+                    <option value="Perú">
+                    <option value="Chile">
+                    <option value="Guatemala">
+                </datalist>
+            </div>
+
+            <button type="submit">Registrarse</button>
+            <div class="success-msg" id="successMsg">✅ Registro exitoso</div>
+        </form>
+    </main>
+
+    <footer>
+        <p>© 2026 Registro de Usuario. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Limitar fecha de nacimiento a hoy
+        document.getElementById('fecha').max = new Date().toISOString().split("T")[0];
+
+        const form = document.getElementById('registroForm');
+        const password = document.getElementById('password');
+        const passError = document.getElementById('passError');
+        const successMsg = document.getElementById('successMsg');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validación extra de contraseña
+            if(password.value.length < 8) {
+                passError.style.display = 'block';
+                return;
+            } else {
+                passError.style.display = 'none';
+            }
+
+            if(form.checkValidity()) {
+                successMsg.style.display = 'block';
+                form.reset();
+                setTimeout(() => successMsg.style.display = 'none', 3000);
+            }
+        });
+    </script>
+</body>
+</html>
